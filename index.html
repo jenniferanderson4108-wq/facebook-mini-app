@@ -1,6 +1,6 @@
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -46,6 +46,7 @@
       color: white;
       font-size: 17px;
       font-weight: bold;
+      cursor: pointer;
     }
   </style>
 </head>
@@ -63,11 +64,13 @@
   </button>
 
   <script>
-    Telegram.WebApp.ready();
-    Telegram.WebApp.expand();
+    if (window.Telegram && window.Telegram.WebApp) {
+      window.Telegram.WebApp.ready();
+      window.Telegram.WebApp.expand();
+    }
 
     function openFacebook() {
-      Telegram.WebApp.openLink('https://www.facebook.com/');
+      window.location.href = "https://www.facebook.com/";
     }
   </script>
 
